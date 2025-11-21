@@ -1,5 +1,6 @@
 from pages.base_page import BasePage
 from locators.locators import OrdersFeedPageLocators
+from conftest import BASE_URL
 import time
 
 class OrdersFeedPage(BasePage):
@@ -46,3 +47,11 @@ class OrdersFeedPage(BasePage):
             return element.text if element else None
         except:
             return None
+    
+    def is_feed_page(self):
+        """Проверка что мы на странице ленты заказов"""
+        return "feed" in self.driver.current_url
+    
+    def get_current_url(self):
+        """Получить текущий URL страницы"""
+        return self.driver.current_url

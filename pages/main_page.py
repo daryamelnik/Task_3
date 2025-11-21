@@ -1,5 +1,6 @@
 from pages.base_page import BasePage
 from locators.locators import MainPageLocators, PersonalAccountPageLocators
+from conftest import BASE_URL
 import time
 
 class MainPage(BasePage):
@@ -47,6 +48,14 @@ class MainPage(BasePage):
         """Получить номер заказа из успешного оформления"""
         element = self.find_element(MainPageLocators.ORDER_NUMBER)
         return element.text if element else None
+    
+    def is_main_page(self):
+        """Проверка что мы на главной странице"""
+        return self.driver.current_url == BASE_URL or "stellar" in self.driver.current_url
+    
+    def get_current_url(self):
+        """Получить текущий URL страницы"""
+        return self.driver.current_url
     
     def add_ingredient_to_order(self):
         """Добавить ингредиент в заказ"""

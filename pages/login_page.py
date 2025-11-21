@@ -1,5 +1,6 @@
 from pages.base_page import BasePage
 from locators.locators import LoginPageLocators
+from selenium.webdriver.common.by import By
 
 class LoginPage(BasePage):
     def enter_email(self, email):
@@ -10,6 +11,9 @@ class LoginPage(BasePage):
 
     def click_login(self):
         self.click_element(LoginPageLocators.LOGIN_BUTTON)
+
+    def click_login_button(self):
+        self.click_element((By.XPATH, "//button[contains(text(), 'Войти в аккаунт')]"))
 
     def click_recover_password(self):
         self.click_element(LoginPageLocators.RECOVER_PASSWORD_LINK)
