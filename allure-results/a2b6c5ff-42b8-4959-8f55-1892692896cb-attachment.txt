@@ -1,0 +1,2 @@
+Downloading GeckoDriver from https://github.com/mozilla/geckodriver/releases/download/v0.33.3/geckodriver-v0.33.3-macos.tar.gz
+Failed to setup GeckoDriver: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)>
